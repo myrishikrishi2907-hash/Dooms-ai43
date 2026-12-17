@@ -1,0 +1,6 @@
+{
+  "name": "DOOMS AI",
+  "description": "Your AI. Your Imagination. Your World. Full-stack Gemini AI workspace with streaming chat, image generation, local IndexedDB gallery, and a 2.5D Three.js + MediaPipe Gesture Studio.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

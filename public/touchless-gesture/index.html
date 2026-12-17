@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>DOOMS AI · Touchless 3D Gesture Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../vendor/three/three.module.js",
+          "three/addons/": "../vendor/three/addons/",
+          "@mediapipe/tasks-vision": "../vendor/mediapipe/vision_bundle.mjs"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="studio-root" class="studio-root">
+      <!-- Isolated 3D WebGL Viewport -->
+      <div id="scene-container" class="scene-container" aria-label="Interactive 3D Object Viewport"></div>
+
+      <!-- Top Minimal Floating Header -->
+      <header class="top-bar">
+        <div class="status-card">
+          <a href="../" class="back-link" title="Return to DOOMS AI">
+            <span aria-hidden="true">&#8592;</span>
+            <span>DOOMS AI</span>
+          </a>
+          <span class="divider" aria-hidden="true"></span>
+          <div class="title-stack">
+            <h1 class="app-title">Touchless 3D Gesture Control</h1>
+            <p id="status-readout" class="status-readout">
+              Standby · Click Start Tracking or drag with Touch/Mouse
+            </p>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <div id="hands-badge" class="hands-readout" aria-live="polite">0 Hands</div>
+          <button id="btn-reset" type="button" class="btn-secondary" title="Reset 3D object position, rotation, and zoom">
+            Reset
+          </button>
+          <button id="btn-fullscreen" type="button" class="btn-secondary" title="Toggle fullscreen view">
+            Fullscreen
+          </button>
+        </div>
+      </header>
+
+      <!-- Honest Error Banner -->
+      <div id="error-banner" class="error-banner" role="alert" hidden>
+        <span id="error-text" class="error-text"></span>
+        <button id="btn-dismiss-error" type="button" class="btn-dismiss">Dismiss</button>
+      </div>
+
+      <!-- Camera + 21-Point Landmark Overlay Preview -->
+      <aside id="camera-panel" class="camera-panel is-hidden" aria-label="Live Hand Landmark Preview">
+        <div class="camera-frame">
+          <video id="webcam-video" autoplay playsinline muted></video>
+          <canvas id="landmark-canvas"></canvas>
+        </div>
+        <div id="camera-caption" class="camera-caption">Hands: 0 · Ready</div>
+      </aside>
+
+      <!-- Collapsible Bottom Control Dock -->
+      <section class="dock-wrapper" aria-label="Gesture Studio Controls">
+        <button id="btn-toggle-dock" type="button" class="dock-toggle" aria-expanded="true">
+          Hide Controls
+        </button>
+
+        <div id="control-dock" class="control-dock">
+          <div class="dock-row">
+            <div class="dock-group">
+              <button id="btn-start" type="button" class="btn-primary">
+                Start Tracking
+              </button>
+              <button id="btn-stop" type="button" class="btn-danger" disabled>
+                Stop Tracking
+              </button>
+              <button id="btn-pause" type="button" class="btn-secondary">
+                Pause
+              </button>
+            </div>
+
+            <div class="dock-group">
+              <div class="segmented" role="group" aria-label="3D Object Model">
+                <button type="button" class="seg-btn is-active" data-preset="gyro">Gyro Core</button>
+                <button type="button" class="seg-btn" data-preset="prism">Emerald Prism</button>
+                <button type="button" class="seg-btn" data-preset="toroid">Toroid Knot</button>
+              </div>
+            </div>
+
+            <div class="dock-group sensitivity-wrap">
+              <label for="sensitivity-slider" class="slider-label">Sensitivity</label>
+              <input
+                id="sensitivity-slider"
+                type="range"
+                min="0.4"
+                max="2.2"
+                step="0.1"
+                value="1.0"
+              />
+              <span id="sensitivity-value" class="slider-value">1.0x</span>
+            </div>
+          </div>
+
+          <div class="gesture-guide">
+            <span>Move Left/Right: Rotate H</span>
+            <span aria-hidden="true">·</span>
+            <span>Move Up/Down: Rotate V</span>
+            <span aria-hidden="true">·</span>
+            <span>Pinch: Zoom In</span>
+            <span aria-hidden="true">·</span>
+            <span>Spread Thumb+Index: Zoom Out</span>
+            <span aria-hidden="true">·</span>
+            <span>Rotate Wrist: Spin</span>
+            <span aria-hidden="true">·</span>
+            <span>Open Palm: Pause</span>
+            <span aria-hidden="true">·</span>
+            <span>Closed Fist: Reset</span>
+          </div>
+        </div>
+        <footer class="site-footer">made by rishankh .c</footer>
+      </section>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
